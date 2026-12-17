@@ -1,141 +1,164 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shadow Arena</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shadow Arena 2.0</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#080b13;color:white;
+ margin:0;background:#070910;color:white;
  font-family:Arial,sans-serif;
- display:grid;place-items:center;min-height:100vh;
+ min-height:100vh;display:grid;place-items:center
 }
 main{width:100%;max-width:1000px;padding:12px}
-header{display:flex;justify-content:space-between;
- align-items:center;margin-bottom:12px}
+header{display:flex;justify-content:space-between;margin-bottom:12px}
 h2{font-size:17px;letter-spacing:3px;margin:0}
-small{color:#8493aa}
+small{color:#8291a9}
 .stage{
  position:relative;width:100%;aspect-ratio:16/9;
- overflow:hidden;border:1px solid #29364b;
- border-radius:12px;
- background:linear-gradient(#111c32,#182238 65%,#090d17);
+ overflow:hidden;border:1px solid #35415a;border-radius:12px;
+ background:linear-gradient(#101b32 0%,#17243a 58%,#080d18 100%);
 }
-.stars{
+.sky{
  position:absolute;inset:0;
- background-image:radial-gradient(#a8c6ff 1px,transparent 1px);
- background-size:43px 37px;opacity:.35;
+ background:radial-gradient(ellipse at 50% 80%,#344b69 0%,transparent 55%);
 }
 .moon{
- position:absolute;width:65px;height:65px;border-radius:50%;
- background:#b8d4ff;right:12%;top:12%;
- box-shadow:0 0 45px #7199e9;
- opacity:.7;
+ position:absolute;right:13%;top:12%;width:65px;height:65px;
+ border-radius:50%;background:#b7d5ff;
+ box-shadow:0 0 45px #83aaff;opacity:.7;
 }
+.stars{
+ position:absolute;inset:0;opacity:.45;
+ background-image:radial-gradient(#fff 1px,transparent 1px);
+ background-size:53px 47px;
+}
+.building{
+ position:absolute;bottom:20%;height:42%;width:13%;
+ background:#111c2d;border:1px solid #263b57;
+ opacity:.85;
+}
+.b1{left:3%}.b2{left:18%;height:30%}
+.b3{right:4%;height:48%}.b4{right:19%;height:32%}
 .ground{
  position:absolute;bottom:0;width:100%;height:22%;
- background:linear-gradient(#202d42,#080c15);
- border-top:2px solid #40516a;
+ background:linear-gradient(#27354a,#080c14);
+ border-top:2px solid #637d9f;
 }
-.platform{
- position:absolute;bottom:20%;left:0;width:100%;height:3px;
- background:#7189a9;box-shadow:0 0 15px #7199c9;
+.floor{
+ position:absolute;bottom:21%;width:100%;height:1px;
+ background:#7694bd;box-shadow:0 0 14px #709edb;
+}
+.obstacle{
+ position:absolute;bottom:21%;left:50%;
+ transform:translateX(-50%);
+ width:65px;height:78px;
+ border:2px solid #a1c6f5;border-radius:5px;
+ background:linear-gradient(135deg,#344a68,#111a2b);
+ box-shadow:0 0 22px #4779b9;
+}
+.obstacle:before{
+ content:"";position:absolute;inset:12px;
+ border:1px solid #8db9f2;
 }
 .character{
- position:absolute;bottom:22%;width:100px;height:170px;
+ position:absolute;bottom:21%;width:105px;height:190px;
  transform-origin:bottom center;
 }
-#anger{left:12%;--glow:#ff4d59;animation:angerMove 10s ease-in-out infinite}
-#discipline{right:12%;--glow:#57aaff;animation:disciplineMove 10s ease-in-out infinite}
+#red{left:12%;--glow:#ff394f;--walk:walkRed;--approach:approachRed}
+#blue{right:12%;--glow:#4daaff;--walk:walkBlue;--approach:approachBlue}
+.shadow{
+ position:absolute;bottom:-3px;left:15px;
+ width:75px;height:12px;border-radius:50%;
+ background:#000;filter:blur(5px);
+}
 .head{
- position:absolute;width:49px;height:49px;border-radius:50%;
- background:#080a10;border:2px solid var(--glow);
- top:0;left:25px;
- box-shadow:0 0 15px var(--glow);
+ position:absolute;top:4px;left:28px;width:49px;height:49px;
+ border:2px solid var(--glow);border-radius:50%;
+ background:#05070c;box-shadow:0 0 17px var(--glow);
 }
 .eye{
- position:absolute;top:20px;width:6px;height:4px;
- background:var(--glow);border-radius:50%;
- box-shadow:0 0 8px var(--glow);
+ position:absolute;top:21px;width:7px;height:4px;
+ background:var(--glow);box-shadow:0 0 9px var(--glow);
+ border-radius:50%;
 }
-.eye.one{left:11px}.eye.two{right:11px}
-.body{
- position:absolute;top:47px;left:46px;width:9px;height:65px;
- border-radius:10px;background:#07090e;
- box-shadow:0 0 9px var(--glow);
+.e1{left:10px}.e2{right:10px}
+.torso{
+ position:absolute;top:51px;left:48px;width:10px;height:65px;
+ border-radius:10px;background:#05070c;
+ box-shadow:0 0 12px var(--glow);
 }
 .limb{
- position:absolute;width:8px;border-radius:10px;
- background:#07090e;box-shadow:0 0 8px var(--glow);
+ position:absolute;width:9px;border-radius:9px;
+ background:#05070c;box-shadow:0 0 10px var(--glow);
  transform-origin:top center;
 }
-.arm1{top:56px;left:45px;height:48px;transform:rotate(35deg)}
-.arm2{top:56px;left:48px;height:48px;transform:rotate(-35deg)}
-.leg1{top:105px;left:46px;height:61px;transform:rotate(15deg)}
-.leg2{top:105px;left:48px;height:61px;transform:rotate(-15deg)}
+.armL{top:59px;left:45px;height:54px;animation:armLeft .8s ease-in-out infinite alternate}
+.armR{top:59px;left:53px;height:54px;animation:armRight .8s ease-in-out infinite alternate}
+.legL{top:110px;left:47px;height:67px;animation:legLeft .8s ease-in-out infinite alternate}
+.legR{top:110px;left:52px;height:67px;animation:legRight .8s ease-in-out infinite alternate}
+#red .limb{animation-duration:.65s}
+#blue .limb{animation-duration:.85s}
+#red{animation:approachRed 9s ease-in-out infinite}
+#blue{animation:approachBlue 9s ease-in-out infinite}
 .bubble{
  position:absolute;bottom:100%;left:50%;
  transform:translateX(-50%);
  background:white;color:#111;padding:8px 11px;
- border-radius:9px;font-size:12px;font-weight:bold;
+ border-radius:8px;font-size:11px;font-weight:bold;
  white-space:nowrap;opacity:0;
 }
-#anger .bubble{animation:angerTalk 10s infinite}
-#discipline .bubble{animation:disciplineTalk 10s infinite}
-.obstacle{
- position:absolute;bottom:22%;left:50%;
- transform:translateX(-50%);
- width:65px;height:80px;
- background:linear-gradient(135deg,#344c6b,#101827);
- border:2px solid #91b9ed;
- box-shadow:0 0 24px #5e9eea;
- border-radius:6px;
- animation:blockMove 10s ease-in-out infinite;
-}
-.obstacle:after{
- content:"";position:absolute;inset:15px;
- border:1px solid #9fcaff;opacity:.5;
-}
-.caption{
+#red .bubble{animation:redTalk 9s infinite}
+#blue .bubble{animation:blueTalk 9s infinite}
+.title{
  position:absolute;top:9%;width:100%;text-align:center;
- font-size:clamp(12px,3vw,21px);
- font-weight:bold;letter-spacing:2px;
- text-shadow:0 2px 10px black;
+ font-weight:bold;letter-spacing:3px;font-size:clamp(12px,3vw,22px);
+ text-shadow:0 3px 12px black;
 }
-.controls{display:flex;justify-content:center;gap:12px;margin-top:14px}
+.controls{display:flex;justify-content:center;gap:10px;margin-top:14px}
 button{
- background:#182942;color:white;border:1px solid #54749d;
- border-radius:8px;padding:12px 22px;font-size:14px;
+ padding:12px 24px;border-radius:8px;
+ border:1px solid #647fa6;background:#1a2b45;color:white;
 }
-button:active{background:#34577d}
-@keyframes angerMove{
- 0%,10%{left:12%;transform:translateX(0)}
- 25%,48%{left:34%;transform:translateX(0)}
- 55%,70%{left:34%;transform:translateX(0)}
- 85%,100%{left:12%;transform:translateX(0)}
+@keyframes legLeft{
+ from{transform:rotate(25deg)}
+ to{transform:rotate(-28deg)}
 }
-@keyframes disciplineMove{
- 0%,30%{right:12%}
- 40%,60%{right:12%}
- 75%,100%{right:12%}
+@keyframes legRight{
+ from{transform:rotate(-28deg)}
+ to{transform:rotate(25deg)}
 }
-@keyframes blockMove{
- 0%,20%{left:50%}
- 35%,52%{left:58%}
- 65%,100%{left:50%}
+@keyframes armLeft{
+ from{transform:rotate(-35deg)}
+ to{transform:rotate(35deg)}
 }
-@keyframes angerTalk{
- 0%,10%,70%,100%{opacity:0}
- 14%,30%{opacity:1}
- 35%,65%{opacity:0}
+@keyframes armRight{
+ from{transform:rotate(35deg)}
+ to{transform:rotate(-35deg)}
 }
-@keyframes disciplineTalk{
- 0%,35%,55%,100%{opacity:0}
- 40%,52%{opacity:1}
+@keyframes approachRed{
+ 0%,10%{left:12%;transform:translateY(0)}
+ 20%,35%{left:30%;transform:translateY(-3px)}
+ 45%,65%{left:30%;transform:translateY(0)}
+ 85%,100%{left:12%;transform:translateY(0)}
+}
+@keyframes approachBlue{
+ 0%,35%{right:12%}
+ 45%,65%{right:12%}
+ 85%,100%{right:12%}
+}
+@keyframes redTalk{
+ 0%,12%,38%,100%{opacity:0}
+ 18%,34%{opacity:1}
+}
+@keyframes blueTalk{
+ 0%,40%,100%{opacity:0}
+ 48%,63%{opacity:1}
 }
 @media(max-width:500px){
- .character{transform:scale(.8);transform-origin:bottom center}
+ .character{transform:scale(.82);transform-origin:bottom center}
 }
 </style>
 </head>
@@ -143,65 +166,57 @@ button:active{background:#34577d}
 <main>
 <header>
 <h2>SHADOW ARENA</h2>
-<small>EPISODE 001</small>
+<small>PROTOTYPE 02</small>
 </header>
-<div class="stage" id="stage">
+<div class="stage">
+<div class="sky"></div>
 <div class="stars"></div>
 <div class="moon"></div>
-<div class="caption" id="caption">THE CHALLENGE BEGINS</div>
+<div class="building b1"></div>
+<div class="building b2"></div>
+<div class="building b3"></div>
+<div class="building b4"></div>
+<div class="title" id="title">TWO MINDS. ONE CHALLENGE.</div>
 <div class="ground"></div>
-<div class="platform"></div>
+<div class="floor"></div>
+<div class="obstacle"></div>
 
-<div class="obstacle" id="block"></div>
-
-<div class="character" id="anger">
-<div class="bubble">I'LL BREAK THROUGH!</div>
-<div class="head"><i class="eye one"></i><i class="eye two"></i></div>
-<div class="body"></div>
-<div class="limb arm1"></div>
-<div class="limb arm2"></div>
-<div class="limb leg1"></div>
-<div class="limb leg2"></div>
+<div class="character" id="red">
+<div class="bubble">I DON'T BACK DOWN.</div>
+<div class="head"><i class="eye e1"></i><i class="eye e2"></i></div>
+<div class="torso"></div>
+<div class="limb armL"></div>
+<div class="limb armR"></div>
+<div class="limb legL"></div>
+<div class="limb legR"></div>
+<div class="shadow"></div>
 </div>
 
-<div class="character" id="discipline">
-<div class="bubble">THINK FIRST.</div>
-<div class="head"><i class="eye one"></i><i class="eye two"></i></div>
-<div class="body"></div>
-<div class="limb arm1"></div>
-<div class="limb arm2"></div>
-<div class="limb leg1"></div>
-<div class="limb leg2"></div>
+<div class="character" id="blue">
+<div class="bubble">THINK BEFORE YOU MOVE.</div>
+<div class="head"><i class="eye e1"></i><i class="eye e2"></i></div>
+<div class="torso"></div>
+<div class="limb armL"></div>
+<div class="limb armR"></div>
+<div class="limb legL"></div>
+<div class="limb legR"></div>
+<div class="shadow"></div>
 </div>
 </div>
 <div class="controls">
-<button onclick="restart()">↻ Replay animation</button>
+<button onclick="replay()">↻ Replay</button>
 </div>
 </main>
 <script>
-const captions=[
- [0,"THE CHALLENGE BEGINS"],
- [2500,"ANGER RUSHES FORWARD"],
- [4500,"THE OBSTACLE MOVES"],
- [6500,"DISCIPLINE STUDIES THE SITUATION"],
- [8500,"THE REAL CHALLENGE BEGINS"]
-];
-let timer;
-function restart(){
- const stage=document.getElementById("stage");
- const old=stage.innerHTML;
- stage.innerHTML=old;
- const caption=document.getElementById("caption");
- let start=Date.now();
- clearInterval(timer);
- timer=setInterval(()=>{
-  let elapsed=(Date.now()-start)%10000;
-  let current=captions[0][1];
-  captions.forEach(item=>{if(elapsed>=item[0])current=item[1]});
-  caption.textContent=current;
- },100);
+let start;
+function replay(){
+ document.querySelectorAll('.character,.limb,.bubble')
+ .forEach(el=>{
+  el.style.animation='none';
+  void el.offsetWidth;
+  el.style.animation='';
+ });
 }
-restart();
 </script>
 </body>
 </html>
